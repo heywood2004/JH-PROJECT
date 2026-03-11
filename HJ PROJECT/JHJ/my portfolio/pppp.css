@@ -1,0 +1,7 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.hero { text-align: center; padding: 40px; }
+.hero h1 { font-size: 5rem; line-height: 0.9; }
+.hero h1 span { font-style: italic; }
+.hero-img { width: 400px; margin-top: -80px; }
+.services { background-color: #1a4fff; color: white; padding: 60px; }
+.tag { background: white; color: #1a4fff; padding: 10px 20px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+   <link rel="stylesheet" href="signinpage.css">
+</head>
+<body>
+    <div class="login-container">
+        <form class="login-form" id="signInForm">
+            <h1>LIFESTYLE CAFE</h1>
+            <h2>Welcome Back</h2>
+            <p>Please enter your details</p>
+            
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+                 <span id="emailError" class="error-text"></span> 
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+                 <span id="passwordError" class="error-text"></span> 
+            </div>
+             <div class="input-group">
+        <label for="otpCode">Verification Code</label>
+        <input type="text" id="otpCode" placeholder="Enter 6-digit code" maxlength="6" inputmode="numeric">
+        <span class="error-msg" id="otpError"></span>
+    </div>
+    <button type="button" class="signup-btn" id="verifyBtn">Verify & Complete</button>
+
+            <div class="options">
+                <label><input type="checkbox"> Remember me</label>
+                <a href="#">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Sign In</button>
+
+            <button style="padding: 10px;border-radius: 9px;background-color:rgb(53, 154, 248) ;">
+                <a href="homepage.html" >my portfolio</a>
+            </button>
+
+            <p class="signup-link">Don't have an account? <a href="signup.html">Sign up</a></p>
+        </form>
+    </div>
+    
+        <script>
+            const otpSection = document.getElementById('otpSection');
+const verifyBtn = document.getElementById('verifyBtn');
+
+            document.getElementById('signInForm').addEventListener('submit', function(event) {
+    let isValid = true;
+    
+    // Get elements
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+
+    // Reset previous errors
+    emailError.textContent = "";
+    passwordError.textContent = "";
+    email.classList.remove('invalid');
+    password.classList.remove('invalid');
+
+    // Email Validation (Regex)
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value)) {
+        emailError.textContent = "Please enter a valid email address.";
+        email.classList.add('invalid');
+        isValid = false;
+    }
+
+    // Password Validation (Length check)
+    if (password.value.length < 8) {
+        passwordError.textContent = "Password must be at least 8 characters.";
+        password.classList.add('invalid');
+        isValid = false;
+    }
+
+    // Prevent submission if invalid
+    if (!isValid) {
+        event.preventDefault();
+    } else {
+        alert("Form submitted successfully!");
+    } else{
+    e.preventDefault();
+    
+    // 1. Request OTP from server
+    fetch('http://localhost:3000/send-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.value })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            // Hide registration fields, show OTP field
+            document.querySelectorAll('.input-group').forEach(el => el.style.display = 'none');
+            document.getElementById('btn').style.display = 'none';
+            otpSection.style.display = 'block';
+        }
+    });
+}
+
+// 2. Handle OTP verification
+verifyBtn.addEventListener('click', () => {
+    const code = document.getElementById('otpCode').value;
+    fetch('http://localhost:3000/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.value, otp: code })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            alert("Account Verified!");
+            window.location.href = "signinpage.html";
+        } else {
+            document.getElementById('otpError').innerText = "Invalid Code";
+        }
+    });
+})
+});
+
+        </script>
+    
+</body>
+</html>

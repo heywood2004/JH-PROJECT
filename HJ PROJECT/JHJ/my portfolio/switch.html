@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<p id="result"></p>
+<script>
+    let x = 2;
+    let text; // Properly declared
+    switch (x) {
+        case 0: text = "male"; break;
+        case 1: text = "female"; break;
+        default: text = "null";       
+    }
+    document.getElementById("result").innerHTML = "Gender: " + text;
+</script>
+
+</body>
+</html>

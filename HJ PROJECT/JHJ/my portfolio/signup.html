@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+    <div class="signup-container">
+        <form id="signupForm" class="signup-form">
+            <h2>LIFESTYLE CAFE</h2>
+            <p>Join us today! It only takes a minute.</p>
+            
+            <div class="input-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" placeholder="Heywood Junior">
+                <span class="error-msg" id="nameError"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="email@example.com">
+                <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Min. 8 characters">
+                <span class="error-msg" id="passError"></span>
+            </div>
+   
+            <div class="input-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Repeat password">
+                <span class="error-msg" id="confirmError"></span>
+            </div>
+            <!-- Inside your signup-form, below the confirm password group -->
+
+    <div class="input-group" id="otpSection" style="display: none;">
+        <label for="otpCode">Verification Code</label>
+        <input type="text" id="otpCode" placeholder="Enter 6-digit code" maxlength="6" inputmode="numeric">
+        <span class="error-msg" id="otpError"></span>
+    </div>
+    <button type="button" class="signup-btn" id="verifyBtn" >Verify & Complete</button>
+
+
+
+            <button type="submit" class="signup-btn" id="btn">Create Account</button>
+            <button style="padding: 10px;border-radius: 9px;background-color:rgb(53, 154, 248) ;"><a href="homepage.html">my portfolio</a></button>
+
+            <p class="login-link">Already have an account? <a href="signinpage.html">Sign In</a></p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+    let isValid = true;
+
+    // Select Fields
+    const name = document.getElementById('fullname');
+    const email = document.getElementById('email');
+    const pass = document.getElementById('password');
+    const confirm = document.getElementById('confirmPassword');
+
+    // Helper function to show errors
+    const showError = (input, msgId, message) => {
+        document.getElementById(msgId).innerText = message;
+        input.classList.add('invalid');
+        isValid = false;
+    };
+
+    // Reset Errors
+    document.querySelectorAll('.error-msg').forEach(el => el.innerText = "");
+    document.querySelectorAll('input').forEach(el => el.classList.remove('invalid'));
+
+    // 1. Name Validation
+    if (name.value.trim().length < 2) {
+        showError(name, 'nameError', 'Please enter your full name.');
+    }
+
+    // 2. Email Validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.value)) {
+        showError(email, 'emailError', 'Enter a valid email address.');
+    }
+
+    // 3. Password Length
+    if (pass.value.length < 8) {
+        showError(pass, 'passError', 'Password must be at least 8 characters.');
+    }
+
+    // 4. Password Matching
+    if (pass.value !== confirm.value) {
+        showError(confirm, 'confirmError', 'Passwords do not match.');
+    }
+
+    // Final Check
+    if (!isValid) {
+        e.preventDefault(); // Stop form submission
+    } else {
+        alert("Account created successfully!");
+    }
+});
+
+    </script>
+</body>
+</html>

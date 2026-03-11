@@ -1,0 +1,53 @@
+.hj{ 
+    background-image:url("creamy.jpg") ;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+}
+.hjp{
+    align-items: center;
+    margin-left: 500px;
+    margin-right: 500px;
+    margin-top: 100px;
+    border: rgb(3, 2, 24);
+    border-style: solid;
+    align-content: center;
+    border-spacing: 10px;
+    text-size-adjust: 0.5em;background-color: aliceblue;
+}
+.hj0{
+    align-items: center;
+    /* margin-left: 100px; */
+    font: 1em sans-serif;
+    color: rgb(210, 30, 30);
+    text-align: center;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.hj3{
+    text-align: center;
+    color: rgba(255, 0, 76, 0.521);
+   
+}
+input{
+    padding: 5px;
+    border-radius: 5px;
+    color: black;
+    background-color: rgb(234, 238, 241);
+}
+label{
+    font-weight: bold;
+    color: green;
+}
+
+button{
+    background-color: rgb(15, 93, 238);
+    padding: 5px;
+    border-radius: 20px;
+}
+button:hover{
+    color: white;
+    background-color:yellowgreen ;
+
+}
+
+
